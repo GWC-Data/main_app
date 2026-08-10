@@ -24,8 +24,8 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 5173 22
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:5173 || exit 1
+EXPOSE 8080 22
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:8080 || exit 1
 
 # Start npm dev server
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "8080"]

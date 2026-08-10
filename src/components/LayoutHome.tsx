@@ -21,9 +21,7 @@ export default function LayoutHome() {
       .finally(() => setLoading(false));
   }, [user]);
 
-  if (!user) return <Navigate to="/login" replace />;
-
-  if (user.mustChangePassword && location.pathname !== '/change-password') {
+  if (user?.mustChangePassword && location.pathname !== '/change-password') {
     return <Navigate to="/change-password" replace />;
   }
 
