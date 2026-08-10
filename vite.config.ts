@@ -25,7 +25,8 @@ export default defineConfig({
   },
   server: {
     host: true,
-    port: 5173,
+    port: 8080,
+    allowedHosts: ['gwc-innovation-462434048008.asia-southeast1.run.app'],
     // The repo is bind-mounted into the container (and dashboard files are
     // written by a DIFFERENT container). Filesystem events don't cross those
     // mounts, so watch by polling — this is what makes new dashboards from

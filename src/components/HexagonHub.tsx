@@ -70,7 +70,7 @@ const SECTORS: Sector[] = [
     name: "Credit & Underwriting",
     icon: CreditCard,
     tone: "a",
-    body: "Agent Suite — credit decisioning and underwriting workspace.",
+    body: "Agent Suite — credit decisioning and underwriting workspace. Automates document intake, risk scoring and approval routing so underwriters spend their time on the exceptions, not the paperwork. Pulls credit bureau data, income verification and prior repayment history into one decisioning view, with a full audit trail on every approval or decline.",
     url: "https://finance-collective-innovation-frontend-462434048008.asia-south1.run.app/",
     highlights: ["Agent Suite", "Decisioning", "Underwriting"],
   },
@@ -79,7 +79,7 @@ const SECTORS: Sector[] = [
     name: "Collections & Recovery",
     icon: Undo2,
     tone: "b",
-    body: "Collections workflows and recovery tracking for overdue accounts.",
+    body: "Collections workflows and recovery tracking for overdue accounts. Prioritizes at-risk balances, logs every promise-to-pay, and hands escalations to the right recovery agent automatically. Segments delinquent accounts by risk band, schedules follow-up outreach, and reports recovery rate trends back to finance leadership weekly.",
     url: "https://finance-doc-innovation-462434048008.asia-south1.run.app/",
     highlights: ["Collections", "Recovery", "Overdue accounts"],
   },
@@ -88,7 +88,7 @@ const SECTORS: Sector[] = [
     name: "Risk & Compliance",
     icon: ShieldCheck,
     tone: "a",
-    body: "Risk and Compliance — Atlas Hub for regulatory and compliance monitoring.",
+    body: "Risk and Compliance — Atlas Hub for regulatory and compliance monitoring. Tracks policy exceptions, audit findings and regulatory filings in one place, with alerts before anything breaches threshold. Maintains a live register of open findings and their owners, and keeps a defensible history of every remediation for the next regulatory review.",
     url: "https://risk-compliance-innovation-frontend-462434048008.asia-south1.run.app",
     highlights: ["Risk monitoring", "Compliance", "Atlas Hub"],
   },
@@ -97,7 +97,7 @@ const SECTORS: Sector[] = [
     name: "Sales & Branch Distribution",
     icon: Route,
     tone: "b",
-    body: "Branch-level sales performance and distribution tracking.",
+    body: "Branch-level sales performance and distribution tracking. Rolls up daily branch numbers against target, flags underperforming territories, and keeps the distribution network visible end to end. Compares branch-by-branch conversion, footfall and basket size, and surfaces which locations need support before quarter close.",
     url: "https://finance-teame-innovation-backend-462434048008.asia-south1.run.app",
     highlights: ["Branch sales", "Distribution", "Performance"],
   },
@@ -106,7 +106,7 @@ const SECTORS: Sector[] = [
     name: "Finance & Treasury",
     icon: Landmark,
     tone: "a",
-    body: "Treasury operations, cash position and finance oversight.",
+    body: "Treasury operations, cash position and finance oversight. Watches liquidity across accounts, reconciles cash movement daily, and gives finance leadership a single view before it's time to close the books. Forecasts short-term cash needs, flags accounts approaching covenant limits, and keeps the treasury calendar synced with upcoming settlements.",
     highlights: ["Treasury ops", "Cash position", "Oversight"],
   },
   {
@@ -114,7 +114,7 @@ const SECTORS: Sector[] = [
     name: "Customer service and operation",
     icon: Headset,
     tone: "b",
-    body: "Customer service and operations workspace.",
+    body: "Customer service and operations workspace. Handles inbound service requests, routes escalations to the right desk, and keeps operational SLAs visible so nothing slips through unnoticed. Tracks first-response and resolution time by channel, and rolls up recurring complaint themes for the operations team to act on.",
     url: "https://finance-customer-services-innovation-frontend-462434048008.asia-south1.run.app",
     highlights: ["Customer service", "Operations", "Support"],
   },
@@ -166,7 +166,7 @@ const HEX_CLIP = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)"
 
 interface TraceItem { d: string; color: string; w: number; op: number; transition: string }
 interface PadItem { x: number; y: number; color: string; op: number; transition: string }
-interface FlowItem { d: string }
+interface FlowItem { d: string; color: string; dur: number }
 interface CatItem {
   left: number; top: number; name: string; Icon: LucideIcon; ring: string; bg: string; ink: string;
   op: number; show: number; hit: boolean; scale: number; transition: string; onClick: () => void;
@@ -361,7 +361,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
         transition: transTrace
       });
 
-      if (active && !hideBranch) flows.push({ d: trunk });
+      if (!hideBranch) flows.push({ d: trunk, color: active ? COLOR.accent300 : tone.trace, dur: 4.5 + i * 0.6 });
 
       const transPad = goingHome
         ? (active
@@ -379,10 +379,10 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
     } else if (focused) {
       const trunk = "M 160 530 L 236 530";
       traces.push({ d: trunk, color: tone.trace, w: 2.4, op: 0.95, transition: "opacity .3s ease .05s" });
-      traces.push({ d: "M 364 530 L 424 530 L 424 96 L 444 96", color: COLOR.accent2_500, w: 2.2, op: 0.85, transition: "opacity .3s ease .05s" });
-      flows.push({ d: trunk });
+      traces.push({ d: "M 364 530 L 424 530 L 424 140 L 444 140", color: COLOR.accent2_500, w: 2.2, op: 0.85, transition: "opacity .3s ease .05s" });
+      flows.push({ d: trunk, color: COLOR.accent300, dur: 4.5 });
       pads.push({ x: 296.5, y: 526.5, color: tone.ring, op: 1, transition: "opacity .3s ease .05s" });
-      pads.push({ x: 420.5, y: 92.5, color: COLOR.accent2_400, op: 1, transition: "opacity .3s ease .05s" });
+      pads.push({ x: 420.5, y: 136.5, color: COLOR.accent2_400, op: 1, transition: "opacity .3s ease .05s" });
     }
 
     // While going home, other sector hexes should animate in slowly, not be hidden instantly.
@@ -433,13 +433,16 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
         ? (active ? "opacity 0.4s ease" : "opacity 2.5s ease 0.3s")
         : "opacity .3s ease .05s";
 
+      const hlTrunk = circuit(c, s);
       traces.push({
-        d: circuit(c, s),
+        d: hlTrunk,
         color: tone.trace,
         w: 1.4,
         op: hideBranch ? 0 : active ? 0.7 : 0.24,
         transition: transHLTrace,
       });
+
+      if (!hideBranch) flows.push({ d: hlTrunk, color: tone.ring, dur: 3 + j * 0.4 });
 
       pads.push({
         x: r1(s.x - 3),
@@ -550,12 +553,18 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                   key={i}
                   d={f.d}
                   fill="none"
-                  stroke={COLOR.accent300}
+                  stroke={f.color}
                   strokeWidth={2.2}
                   strokeDasharray="9 15"
-                  opacity={0.95}
+                  opacity={0.65}
                   style={{ animation: "atlas-flow 5s linear infinite" }}
                 />
+              ))}
+            {animateTraces &&
+              flows.map((f, i) => (
+                <circle key={`dot-${i}`} r={3.4} fill={f.color}>
+                  <animateMotion path={f.d} dur={`${f.dur}s`} repeatCount="indefinite" rotate="auto" />
+                </circle>
               ))}
           </svg>
 
@@ -677,15 +686,15 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
               <button
                 onClick={returnToOverview}
                 className="absolute z-10 flex items-center gap-2 px-4 py-[9px] rounded-full text-[12px] uppercase transition-colors"
-                style={{ left: 24, top: 24, letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
+                style={{ left: 24, top: 48, letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
               >
                 <ArrowLeft size={14} />
-                All teams
+                All
               </button>
 
               <div
                 className="absolute flex flex-col gap-6"
-                style={{ left: 402, top: 56, width: 972, paddingRight: 10, animation: "atlas-pop 1.2s cubic-bezier(.22,1,.36,1) both" }}
+                style={{ left: 402, top: 100, width: 972, paddingRight: 10, animation: "atlas-pop 1.2s cubic-bezier(.22,1,.36,1) both" }}
               >
                 <div className="flex items-center gap-4" style={{ paddingLeft: 42 }}>
                   <div
@@ -697,7 +706,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                   <div style={{ fontFamily: FONT_HEADING, fontSize: 28, color: COLOR.neutral100 }}>{panelTitle}</div>
                 </div>
 
-                <div className="text-[14px]" style={{ paddingLeft: 42, maxWidth: 640, color: COLOR.neutral400 }}>
+                <div className="text-[19px] leading-relaxed" style={{ paddingLeft: 42, maxWidth: 720, color: COLOR.neutral300 }}>
                   {panelBody}
                 </div>
 
