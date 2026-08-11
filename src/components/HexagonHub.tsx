@@ -9,6 +9,7 @@ import {
   Route,
   Landmark,
   Headset,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import TeamDashboard from "./TeamDashboard";
@@ -164,7 +165,7 @@ export interface AtlasHubProps {
 // How long the hub's left/top "return to center" transition takes.
 const HUB_RETURN_MS = 1200;
 
-export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: AtlasHubProps) {
+export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }: AtlasHubProps) {
   const fitRef = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -183,6 +184,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
   const [sel, setSel] = useState(0);
   const [focus, setFocus] = useState<number | null>(null);
   const [closing, setClosing] = useState(false);
+  const [embedUrl, setEmbedUrl] = useState<string | null>(null);
   const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const playSFX = (type: 'category' | 'app' | 'back') => {
@@ -290,6 +292,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setClosing(true);
     setFocus(null);
+    setEmbedUrl(null);
     closeTimerRef.current = setTimeout(() => setClosing(false), HUB_RETURN_MS);
   };
 
@@ -681,12 +684,12 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                   {panelBody}
                 </div>
 
-                <div style={{ paddingLeft: 42 }}>
+                <div className="flex items-center gap-3" style={{ paddingLeft: 42 }}>
                   {panelUrl ? (
                     <button
                       onClick={() => {
                         playSFX('app');
-                        window.open(panelUrl, "_blank", "noopener,noreferrer");
+                        setEmbedUrl(panelUrl);
                       }}
                       className="flex items-center gap-2 px-5 py-3 rounded-full text-[12px] uppercase transition-colors hover:brightness-125"
                       style={{
@@ -726,6 +729,40 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
             </div>
           </div>
         </div>
+
+        {embedUrl && (
+          <div
+            className="fixed inset-0 flex flex-col"
+            style={{ zIndex: 100, background: COLOR.bg }}
+          >
+            <div
+              className="flex items-center justify-between px-5 py-3 flex-none"
+              style={{ background: "#2a2620", borderBottom: `1px solid ${COLOR.hairline}` }}
+            >
+              <div className="flex items-center gap-3">
+                <div style={{ fontFamily: FONT_HEADING, fontSize: 18, color: COLOR.neutral100 }}>{panelTitle}</div>
+                <a
+                  href={embedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] uppercase"
+                  style={{ letterSpacing: ".08em", color: COLOR.neutral500 }}
+                >
+                  Open in new tab instead ↗
+                </a>
+              </div>
+              <button
+                onClick={() => setEmbedUrl(null)}
+                className="flex items-center gap-2 px-4 py-[9px] rounded-full text-[12px] uppercase transition-colors hover:brightness-125"
+                style={{ letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
+              >
+                <X size={14} />
+                Close
+              </button>
+            </div>
+            <iframe src={embedUrl} title={`${panelTitle} workspace`} className="flex-1 w-full" style={{ border: "none", background: "#100f0e" }} />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -52,76 +52,100 @@ export interface TeamDashboardData {
 }
 
 export const TEAM_DASHBOARDS: TeamDashboardData[] = [
-  {
-    key: "finance",
-    title: "Credit & Underwriting",
-    description: {
-      heading: "Agent Suite — credit decisioning workspace",
-      content:
-        "Automates document intake, risk scoring and approval routing so underwriters spend their time on the exceptions, not the paperwork.",
-    },
-    kpiSection: [
-      { title: "Applications Processed", value: "1,284", unit: "apps/mo", change: "+8.4%" },
-      { title: "Approval Rate", value: "68.2", unit: "%", change: "+2.1%" },
-      { title: "Avg Decision Time", value: "4.6", unit: "hrs", change: "-11.3%" },
-      { title: "Auto-Approval Rate", value: "41.5", unit: "%", change: "+5.7%" },
-      { title: "Portfolio at Risk", value: "3.2", unit: "%", change: "-0.4%" },
-      { title: "Avg Loan Size", value: "₹4.8L", unit: "per app", change: "+1.6%" },
-    ],
-    charts: [
-      {
-        title: "Applications & Approvals",
-        type: "line",
-        description: "Monthly application volume against approvals granted.",
-        xAxis: "Month",
-        yAxis: "Applications",
-        data: [
-          { label: "Mar", value: 980 },
-          { label: "Apr", value: 1050 },
-          { label: "May", value: 1120 },
-          { label: "Jun", value: 1190 },
-          { label: "Jul", value: 1230 },
-          { label: "Aug", value: 1284 },
-        ],
-      },
-      {
-        title: "Approval Rate by Product",
-        type: "bar",
-        description: "Share of applications approved, broken down by loan product.",
-        xAxis: "Product",
-        yAxis: "Approval rate (%)",
-        data: [
-          { label: "Personal", value: 71 },
-          { label: "Auto", value: 74 },
-          { label: "Business", value: 58 },
-          { label: "Mortgage", value: 63 },
-        ],
-      },
-      {
-        title: "Application Status",
-        type: "donut",
-        description: "Current state of applications in the pipeline.",
-        data: [
-          { label: "Approved", value: 68 },
-          { label: "Pending review", value: 21 },
-          { label: "Declined", value: 11 },
-        ],
-      },
-    ],
-    tables: [
-      {
-        title: "Underwriting Queue",
-        description: "Applications currently awaiting an underwriting decision.",
-        columns: ["Applicant ID", "Product", "Amount", "Risk Band", "Status"],
-        rows: [
-          { "Applicant ID": "APP-10234", "Product": "Personal", "Amount": "₹3.2L", "Risk Band": "Low", "Status": "Pending review" },
-          { "Applicant ID": "APP-10241", "Product": "Mortgage", "Amount": "₹58L", "Risk Band": "Medium", "Status": "Docs requested" },
-          { "Applicant ID": "APP-10247", "Product": "Business", "Amount": "₹12.4L", "Risk Band": "High", "Status": "Escalated" },
-          { "Applicant ID": "APP-10253", "Product": "Auto", "Amount": "₹6.1L", "Risk Band": "Low", "Status": "Pending review" },
-        ],
-      },
-    ],
-  },
+ {
+key: "finance",
+title: "Credit & Underwriting AI Agent Suite",
+description: {
+heading: "Claude-Powered Loan Underwriting & Verification Agents",
+content: "Chat-first intake through Slack, WhatsApp, or branch QR feeds parallel AI agents that verify documents, detect fraud, reconcile income, score creditworthiness, and check multi-lender exposure. The agents provide the branch manager with a pre-verified and scored case file while retaining human sign-off at every approval."
+},
+kpiSection: [
+{ title: "Turnaround Time (TAT) per File", value: "4.3", unit: "hours", change: "-79.9% vs pre-AI baseline" },
+{ title: "Document Drop-off Rate", value: "18.7", unit: "%", change: "-11.4 pts vs pre-AI baseline" },
+{ title: "Fraud Detection Rate", value: "94.6", unit: "%", change: "+6.4 pts since go-live" },
+{ title: "Files Completed Without Human Follow-up", value: "71.4", unit: "%", change: "+16.8 pts vs pre-AI baseline" },
+{ title: "Thin-File Approval Rate Uplift", value: "+22.3", unit: "pts", change: "29.5% bureau-only → 51.8% alt-score" },
+{ title: "Default Rate on Alt-Score Approved Accounts", value: "2.6", unit: "%", change: "-0.4 pts vs bureau-only baseline" }
+],
+charts: [
+{
+title: "TAT Trend — Before vs After AI Rollout",
+type: "line",
+description: "Monthly blended turnaround time per file before and after the AI underwriting rollout.",
+xAxis: "Month",
+yAxis: "Avg TAT (hours)",
+data: [
+{ label: "Sep-25", value: 21.4 },
+{ label: "Oct-25", value: 20.8 },
+{ label: "Nov-25", value: 22.1 },
+{ label: "Dec-25", value: 19.6 },
+{ label: "Jan-26", value: 20.3 },
+{ label: "Feb-26", value: 19.1 },
+{ label: "Mar-26", value: 14.2 },
+{ label: "Apr-26", value: 9.6 },
+{ label: "May-26", value: 6.9 },
+{ label: "Jun-26", value: 5.4 },
+{ label: "Jul-26", value: 4.7 },
+{ label: "Aug-26", value: 4.3 }
+]
+},
+{
+title: "Fraud Detection vs False Positive Rate",
+type: "line",
+description: "Monthly fraud detection performance compared with the false-positive rate after AI rollout.",
+xAxis: "Month",
+yAxis: "Percentage",
+series: [
+{
+name: "Fraud Detection Rate",
+data: [
+{ label: "Mar-26", value: 88.2 },
+{ label: "Apr-26", value: 90.1 },
+{ label: "May-26", value: 91.8 },
+{ label: "Jun-26", value: 92.9 },
+{ label: "Jul-26", value: 93.8 },
+{ label: "Aug-26", value: 94.6 }
+]
+},
+{
+name: "False Positive Rate",
+data: [
+{ label: "Mar-26", value: 4.8 },
+{ label: "Apr-26", value: 4.1 },
+{ label: "May-26", value: 3.4 },
+{ label: "Jun-26", value: 2.9 },
+{ label: "Jul-26", value: 2.4 },
+{ label: "Aug-26", value: 2.1 }
+]
+}
+]
+},
+{
+title: "Document Completion Funnel",
+type: "funnel",
+description: "August 2026 application cohort showing document submission, partial completion, and fully verified cases.",
+data: [
+{ label: "Submitted", value: 46900 },
+{ label: "Partial", value: 43200 },
+{ label: "Complete", value: 38150 }
+]
+}
+],
+tables: [
+{
+title: "Performance by Loan Product Line",
+description: "August 2026 performance showing application volume, turnaround time, fraud flags, and underwriter productivity gains by product.",
+columns: ["Product Line", "Applications Processed", "Avg TAT", "Fraud Flags Raised", "Underwriter Hours Saved/Month"],
+rows: [
+{ "Product Line": "Gold Loan", "Applications Processed": "28,400", "Avg TAT": "0.9 hrs", "Fraud Flags Raised": "312 (1.1%)", "Underwriter Hours Saved/Month": "3,150" },
+{ "Product Line": "Business Loan (MSME/LAP)", "Applications Processed": "6,150", "Avg TAT": "11.5 hrs", "Fraud Flags Raised": "198 (3.2%)", "Underwriter Hours Saved/Month": "2,240" },
+{ "Product Line": "Personal Loan", "Applications Processed": "9,800", "Avg TAT": "3.6 hrs", "Fraud Flags Raised": "252 (2.6%)", "Underwriter Hours Saved/Month": "2,480" },
+{ "Product Line": "Home Loan", "Applications Processed": "2,650", "Avg TAT": "26.8 hrs", "Fraud Flags Raised": "61 (2.3%)", "Underwriter Hours Saved/Month": "980" }
+]
+}
+]
+},
+
   {
   key: "sales",
   title: "Collections & Recovery",
@@ -329,76 +353,312 @@ export const TEAM_DASHBOARDS: TeamDashboardData[] = [
     },
   ],
 },
-  {
-    key: "mfg",
-    title: "Risk & Compliance",
-    description: {
-      heading: "Risk and Compliance — Atlas Hub",
-      content:
-        "Tracks policy exceptions, audit findings and regulatory filings in one place, with alerts before anything breaches threshold.",
-    },
-    kpiSection: [
-      { title: "Open Findings", value: "27", unit: "findings", change: "-9.5%" },
-      { title: "Compliance Score", value: "91.4", unit: "/100", change: "+1.2%" },
-      { title: "Overdue Remediations", value: "5", unit: "items", change: "+2 items" },
-      { title: "Filings This Quarter", value: "14", unit: "filed", change: "0%" },
-      { title: "High-Risk Exceptions", value: "6", unit: "open", change: "-2 items" },
-      { title: "Avg Remediation Time", value: "12.5", unit: "days", change: "-3.1%" },
-    ],
-    charts: [
-      {
-        title: "Findings Opened vs Closed",
-        type: "line",
-        description: "Monthly finding intake against closure rate.",
-        xAxis: "Month",
-        yAxis: "Findings",
-        data: [
-          { label: "Mar", value: 34 },
-          { label: "Apr", value: 29 },
-          { label: "May", value: 31 },
-          { label: "Jun", value: 25 },
-          { label: "Jul", value: 22 },
-          { label: "Aug", value: 27 },
-        ],
-      },
-      {
-        title: "Findings by Category",
-        type: "bar",
-        description: "Open findings grouped by control category.",
-        xAxis: "Category",
-        yAxis: "Open findings",
-        data: [
-          { label: "Data privacy", value: 9 },
-          { label: "AML/KYC", value: 7 },
-          { label: "Reporting", value: 6 },
-          { label: "Access control", value: 5 },
-        ],
-      },
-      {
-        title: "Finding Severity",
-        type: "donut",
-        description: "Severity mix of currently open findings.",
-        data: [
-          { label: "High", value: 22 },
-          { label: "Medium", value: 48 },
-          { label: "Low", value: 30 },
-        ],
-      },
-    ],
-    tables: [
-      {
-        title: "Open Findings Register",
-        description: "Active findings with an assigned owner and due date.",
-        columns: ["Finding ID", "Category", "Severity", "Owner", "Due Date"],
-        rows: [
-          { "Finding ID": "RC-0142", "Category": "AML/KYC", "Severity": "High", "Owner": "P. Sharma", "Due Date": "2026-08-18" },
-          { "Finding ID": "RC-0147", "Category": "Data privacy", "Severity": "Medium", "Owner": "N. Rao", "Due Date": "2026-08-25" },
-          { "Finding ID": "RC-0151", "Category": "Reporting", "Severity": "Low", "Owner": "J. Thomas", "Due Date": "2026-09-02" },
-          { "Finding ID": "RC-0153", "Category": "Access control", "Severity": "High", "Owner": "P. Sharma", "Due Date": "2026-08-14" },
-        ],
-      },
-    ],
+ {
+  key: "mfg",
+  title: "Risk & Compliance",
+  description: {
+    heading: "AI-Powered Risk and Compliance — Banking",
+    content:
+      "Monitors regulatory reporting, AML transactions, portfolio risk, concentration exposure, fraud patterns, model risk, and audit anomalies. AI agents continuously identify exceptions, prioritize high-risk cases, and provide investigation-ready recommendations so risk and compliance teams can act before issues become regulatory or financial events.",
   },
+  kpiSection: [
+    {
+      title: "Regulatory Reports Monitored",
+      value: "24",
+      unit: "reports",
+      change: "+4 vs prior quarter",
+    },
+    {
+      title: "AML Cases Open",
+      value: "12",
+      unit: "cases",
+      change: "-8 vs 7 days ago",
+    },
+    {
+      title: "High / Critical Risk Flags",
+      value: "5",
+      unit: "flags",
+      change: "+2 vs prior run",
+    },
+    {
+      title: "Policy Breaches",
+      value: "2",
+      unit: "dimensions",
+      change: "+1 vs prior period",
+    },
+    {
+      title: "Fraud Ring Risk",
+      value: "91",
+      unit: "score",
+      change: "Critical cluster detected",
+    },
+    {
+      title: "Model Risk Alerts",
+      value: "1",
+      unit: "alert",
+      change: "Drift detected",
+    },
+  ],
+  charts: [
+    {
+      title: "Risk & Compliance Alert Trend",
+      type: "line",
+      description:
+        "Monthly volume of regulatory, AML, portfolio, fraud, model-risk, and audit anomalies detected by AI agents.",
+      xAxis: "Month",
+      yAxis: "Alerts",
+      data: [
+        { label: "Mar", value: 42 },
+        { label: "Apr", value: 38 },
+        { label: "May", value: 47 },
+        { label: "Jun", value: 35 },
+        { label: "Jul", value: 31 },
+        { label: "Aug", value: 28 },
+      ],
+    },
+    {
+      title: "Risk Alerts by Domain",
+      type: "bar",
+      description:
+        "Current AI-detected exceptions grouped by risk and compliance monitoring domain.",
+      xAxis: "Risk Domain",
+      yAxis: "Open Alerts",
+      data: [
+        { label: "AML / Transaction Monitoring", value: 12 },
+        { label: "Early-Warning Risk", value: 8 },
+        { label: "Regulatory Reporting", value: 5 },
+        { label: "Fraud Detection", value: 4 },
+        { label: "Model Risk", value: 3 },
+        { label: "Audit Anomalies", value: 2 },
+      ],
+    },
+    {
+      title: "Risk Severity Distribution",
+      type: "donut",
+      description:
+        "Distribution of currently identified risk and compliance exceptions by severity.",
+      data: [
+        { label: "Critical", value: 8 },
+        { label: "High", value: 24 },
+        { label: "Medium", value: 41 },
+        { label: "Low", value: 27 },
+      ],
+    },
+  ],
+  tables: [
+    {
+      title: "Priority Risk & Compliance Queue",
+      description:
+        "High-priority AI-generated risk exceptions requiring investigation, review, or corrective action.",
+      columns: [
+        "Alert ID",
+        "Risk Domain",
+        "Entity",
+        "Risk Score",
+        "Severity",
+        "Recommendation",
+      ],
+      rows: [
+        {
+          "Alert ID": "AML-ALERT-001",
+          "Risk Domain": "AML / Transaction Monitoring",
+          Entity: "CUST-001 / Parvez",
+          "Risk Score": "94",
+          Severity: "Critical",
+          Recommendation: "Escalate for investigation",
+        },
+        {
+          "Alert ID": "EW-FLAG-001",
+          "Risk Domain": "Early-Warning Portfolio Risk",
+          Entity: "CUST-001 / PARTY-001",
+          "Risk Score": "82",
+          Severity: "Critical",
+          Recommendation: "Escalate to credit",
+        },
+        {
+          "Alert ID": "FRD-CLUST-001",
+          "Risk Domain": "Fraud Ring Detection",
+          Entity: "APP-001, APP-002, APP-003",
+          "Risk Score": "91",
+          Severity: "Critical",
+          Recommendation: "Investigate fraud cluster",
+        },
+        {
+          "Alert ID": "CONC-SNAP-001",
+          "Risk Domain": "Concentration Risk",
+          Entity: "Single Borrower / Parvez",
+          "Risk Score": "88",
+          Severity: "High",
+          Recommendation: "Reduce exposure",
+        },
+        {
+          "Alert ID": "ALERT-DRIFT-321",
+          "Risk Domain": "Model Risk & Bias",
+          Entity: "underwriting_v3 3.2.1",
+          "Risk Score": "76",
+          Severity: "High",
+          Recommendation: "Review model drift",
+        },
+      ],
+    },
+    {
+      title: "Regulatory Reporting Exceptions",
+      description:
+        "Fields automatically flagged by the regulatory reporting agent for officer review.",
+      columns: [
+        "Report",
+        "Field",
+        "Current",
+        "Prior",
+        "Flag",
+        "Reason",
+      ],
+      rows: [
+        {
+          Report: "RBI Regulatory Report",
+          Field: "npa_ratio",
+          Current: "4.2%",
+          Prior: "3.6%",
+          Flag: "Anomaly",
+          Reason: "NPA increased 16.7% QoQ",
+        },
+        {
+          Report: "RBI Regulatory Report",
+          Field: "stage2_ecl",
+          Current: "—",
+          Prior: "₹12.4 Cr",
+          Flag: "Missing",
+          Reason: "Required extract field is null",
+        },
+        {
+          Report: "Basel Risk Report",
+          Field: "capital_adequacy_ratio",
+          Current: "16.8%",
+          Prior: "17.4%",
+          Flag: "Review",
+          Reason: "Material quarter-on-quarter movement",
+        },
+      ],
+    },
+    {
+      title: "AML Investigation Queue",
+      description:
+        "Investigation-ready AML alerts with AI-generated recommendations for analyst review.",
+      columns: [
+        "Alert ID",
+        "Customer",
+        "Rule",
+        "Severity",
+        "Agent Recommendation",
+        "Status",
+      ],
+      rows: [
+        {
+          "Alert ID": "AML-ALERT-001",
+          Customer: "CUST-001 Parvez",
+          Rule: "Structuring",
+          Severity: "Critical",
+          "Agent Recommendation": "Escalate",
+          Status: "Open",
+        },
+        {
+          "Alert ID": "AML-ALERT-002",
+          Customer: "CUST-003 Rohan",
+          Rule: "Velocity",
+          Severity: "High",
+          "Agent Recommendation": "Escalate",
+          Status: "Open",
+        },
+        {
+          "Alert ID": "AML-ALERT-003",
+          Customer: "CUST-005 Meera",
+          Rule: "Unusual Geography",
+          Severity: "Medium",
+          "Agent Recommendation": "Review",
+          Status: "Pending",
+        },
+      ],
+    },
+    {
+      title: "Concentration Risk Snapshots",
+      description:
+        "Portfolio exposure by geography, product, and borrower compared against configured policy limits.",
+      columns: [
+        "Snapshot",
+        "Dimension",
+        "Share",
+        "Limit",
+        "Breach",
+        "Recommendation",
+      ],
+      rows: [
+        {
+          Snapshot: "CONC-SNAP-001",
+          Dimension: "Single Borrower — Parvez",
+          Share: "3.6%",
+          Limit: "2.5%",
+          Breach: "Yes",
+          Recommendation: "Reduce exposure",
+        },
+        {
+          Snapshot: "CONC-SNAP-002",
+          Dimension: "Geography — Metro",
+          Share: "41.6%",
+          Limit: "45%",
+          Breach: "No",
+          Recommendation: "Watch",
+        },
+        {
+          Snapshot: "CONC-SNAP-003",
+          Dimension: "Product — Personal Loan",
+          Share: "32.8%",
+          Limit: "30%",
+          Breach: "Yes",
+          Recommendation: "Halt new origination",
+        },
+      ],
+    },
+    {
+      title: "Fraud & Audit Anomaly Queue",
+      description:
+        "High-risk fraud clusters and audit-process anomalies requiring investigation.",
+      columns: [
+        "Anomaly ID",
+        "Domain",
+        "Type",
+        "Score",
+        "Severity",
+        "Recommendation",
+      ],
+      rows: [
+        {
+          "Anomaly ID": "FRD-CLUST-001",
+          Domain: "Fraud Detection",
+          Type: "Collusive application ring",
+          Score: "91",
+          Severity: "Critical",
+          Recommendation: "Escalate",
+        },
+        {
+          "Anomaly ID": "AUD-ANOM-001",
+          Domain: "Audit Trail",
+          Type: "Bulk override",
+          Score: "88",
+          Severity: "High",
+          Recommendation: "Investigate",
+        },
+        {
+          "Anomaly ID": "AUD-ANOM-002",
+          Domain: "Regulatory Reporting",
+          Type: "Same maker-checker",
+          Score: "64",
+          Severity: "Medium",
+          Recommendation: "Investigate",
+        },
+      ],
+    },
+  ],
+},
   {
     key: "supply",
     title: "Sales & Branch Distribution",
