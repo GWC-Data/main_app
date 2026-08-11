@@ -11,39 +11,9 @@ import {
   Headset,
   type LucideIcon,
 } from "lucide-react";
-
-/* ------------------------------------------------------------------ */
-/*  Design tokens                                                      */
-/*  (Reconstructed from the source file's rgba() literals — swap these */
-/*  for your real design-system values if you have them.)              */
-/* ------------------------------------------------------------------ */
-
-const COLOR = {
-  bg: "#201e1d",
-  panelBg: "rgba(249,244,237,.045)",
-  panelBorder: "rgba(249,244,237,.09)",
-  hairline: "rgba(249,244,237,.08)",
-
-  neutral100: "#F3ECE0",
-  neutral200: "#E4DACB",
-  neutral300: "#C9BCA8",
-  neutral400: "#A79A85",
-  neutral500: "#8C8070",
-  neutral600: "#6B6156",
-
-  accent300: "#E3A67D",
-  accent400: "#DB8F5C",
-  accent500: "#D67F48",
-  accent600: "#B8663A",
-
-  accent2_300: "#A8B98A",
-  accent2_400: "#93A874",
-  accent2_500: "#7A8A5E",
-  accent2_600: "#626F4A",
-} as const;
-
-const FONT_HEADING = "'Alfa Slab One', cursive";
-const FONT_BODY = "'Figtree', sans-serif";
+import TeamDashboard from "./TeamDashboard";
+import { getTeamDashboard } from "../data/teamDashboards";
+import { COLOR, FONT_HEADING, FONT_BODY } from "./atlasTheme";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -71,7 +41,7 @@ const SECTORS: Sector[] = [
     icon: CreditCard,
     tone: "a",
     body: "Agent Suite — credit decisioning and underwriting workspace. Automates document intake, risk scoring and approval routing so underwriters spend their time on the exceptions, not the paperwork. Pulls credit bureau data, income verification and prior repayment history into one decisioning view, with a full audit trail on every approval or decline.",
-    url: "https://finance-collective-innovation-frontend-462434048008.asia-south1.run.app/",
+    url: "https://finance-doc-innovation-462434048008.asia-south1.run.app/",
     highlights: ["Agent Suite", "Decisioning", "Underwriting"],
   },
   {
@@ -80,7 +50,7 @@ const SECTORS: Sector[] = [
     icon: Undo2,
     tone: "b",
     body: "Collections workflows and recovery tracking for overdue accounts. Prioritizes at-risk balances, logs every promise-to-pay, and hands escalations to the right recovery agent automatically. Segments delinquent accounts by risk band, schedules follow-up outreach, and reports recovery rate trends back to finance leadership weekly.",
-    url: "https://finance-doc-innovation-462434048008.asia-south1.run.app/",
+    url: " https://finance-collective-innovation-frontend-462434048008.asia-south1.run.app/",
     highlights: ["Collections", "Recovery", "Overdue accounts"],
   },
   {
@@ -98,7 +68,7 @@ const SECTORS: Sector[] = [
     icon: Route,
     tone: "b",
     body: "Branch-level sales performance and distribution tracking. Rolls up daily branch numbers against target, flags underperforming territories, and keeps the distribution network visible end to end. Compares branch-by-branch conversion, footfall and basket size, and surfaces which locations need support before quarter close.",
-    url: "https://finance-teame-innovation-backend-462434048008.asia-south1.run.app",
+    url: "https://finance-teame-innovation-frontend-462434048008.asia-south1.run.app/",
     highlights: ["Branch sales", "Distribution", "Performance"],
   },
   {
@@ -478,6 +448,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
   const panelTitle = isFocus ? focusSec.name : sec.name;
   const panelBody = isFocus ? focusSec.body : sec.body;
   const panelUrl = isFocus ? focusSec.url : sec.url;
+  const teamDashboard = getTeamDashboard(focusSec.key);
 
   const hubLeft = isFocus ? 0 : CX;
   const hubTop = isFocus ? 530 : CY;
@@ -693,8 +664,8 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
               </button>
 
               <div
-                className="absolute flex flex-col gap-6"
-                style={{ left: 402, top: 100, width: 972, paddingRight: 10, animation: "atlas-pop 1.2s cubic-bezier(.22,1,.36,1) both" }}
+                className="absolute flex flex-col gap-6 overflow-y-auto"
+                style={{ left: 402, top: 100, width: 972, height: VB_H - 140, paddingRight: 10, paddingBottom: 40, animation: "atlas-pop 1.2s cubic-bezier(.22,1,.36,1) both" }}
               >
                 <div className="flex items-center gap-4" style={{ paddingLeft: 42 }}>
                   <div
@@ -737,6 +708,12 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                     </span>
                   )}
                 </div>
+
+                {teamDashboard && (
+                  <div style={{ paddingLeft: 42 }}>
+                    <TeamDashboard data={teamDashboard} />
+                  </div>
+                )}
               </div>
             </>
           )}
