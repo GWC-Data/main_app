@@ -539,76 +539,479 @@ export const TEAM_DASHBOARDS: TeamDashboardData[] = [
       },
     ],
   },
-  {
-    key: "service",
-    title: "Customer service and operation",
-    description: {
-      heading: "Customer service workspace",
-      content:
-        "Handles inbound service requests, routes escalations to the right desk, and keeps operational SLAs visible so nothing slips through unnoticed.",
-    },
-    kpiSection: [
-      { title: "Open Tickets", value: "318", unit: "tickets", change: "-5.2%" },
-      { title: "Avg Resolution Time", value: "6.4", unit: "hrs", change: "-8.1%" },
-      { title: "First Response Time", value: "12.3", unit: "min", change: "-14.6%" },
-      { title: "CSAT Score", value: "4.4", unit: "/5", change: "+0.2" },
-      { title: "SLA Compliance", value: "94.8", unit: "%", change: "+1.5%" },
-      { title: "Escalations", value: "23", unit: "this wk", change: "+4 tickets" },
-    ],
-    charts: [
-      {
-        title: "Ticket Volume Trend",
-        type: "line",
-        description: "Inbound ticket volume across all channels by month.",
-        xAxis: "Month",
-        yAxis: "Tickets",
-        data: [
-          { label: "Mar", value: 1420 },
-          { label: "Apr", value: 1360 },
-          { label: "May", value: 1510 },
-          { label: "Jun", value: 1290 },
-          { label: "Jul", value: 1245 },
-          { label: "Aug", value: 1180 },
-        ],
-      },
-      {
-        title: "Tickets by Channel",
-        type: "bar",
-        description: "Ticket volume broken down by intake channel.",
-        xAxis: "Channel",
-        yAxis: "Tickets",
-        data: [
-          { label: "Phone", value: 512 },
-          { label: "Email", value: 340 },
-          { label: "Chat", value: 228 },
-          { label: "Branch", value: 100 },
-        ],
-      },
-      {
-        title: "Ticket Status",
-        type: "donut",
-        description: "Current status of all open and recently closed tickets.",
-        data: [
-          { label: "Resolved", value: 71 },
-          { label: "In progress", value: 22 },
-          { label: "Escalated", value: 7 },
-        ],
-      },
-    ],
-    tables: [
-      {
-        title: "Recent Escalations",
-        description: "Tickets escalated in the last 48 hours.",
-        columns: ["Ticket ID", "Customer", "Channel", "Priority", "Status"],
-        rows: [
-          { "Ticket ID": "SVC-88231", "Customer": "M. Kapoor", "Channel": "Phone", "Priority": "High", "Status": "In progress" },
-          { "Ticket ID": "SVC-88244", "Customer": "T. Bose", "Channel": "Chat", "Priority": "Medium", "Status": "Awaiting customer" },
-          { "Ticket ID": "SVC-88257", "Customer": "D'Souza & Co", "Channel": "Email", "Priority": "High", "Status": "In progress" },
-          { "Ticket ID": "SVC-88261", "Customer": "R. Gupta", "Channel": "Branch", "Priority": "Low", "Status": "Resolved" },
-        ],
-      },
-    ],
+{
+  key: "service",
+  title: "Customer service and operation",
+
+  description: {
+    heading: "AI-powered banking customer service workspace",
+    content:
+      "Provides AI-powered customer support across banking queries, complaints, and onboarding/KYC operations. Routes conversations to specialist agents, automates complaint triage and resolution workflows, monitors SLA performance, and identifies onboarding drop-off risks for proactive customer engagement.",
   },
+
+  kpiSection: [
+    {
+      title: "Total Conversations",
+      value: "1,248",
+      unit: "conversations",
+      change: "+12.5% vs yesterday",
+    },
+    {
+      title: "Resolved First Call",
+      value: "892",
+      unit: "conversations",
+      change: "71.5% resolution rate",
+    },
+    {
+      title: "Escalated to Staff",
+      value: "156",
+      unit: "conversations",
+      change: "12.5% escalation rate",
+    },
+    {
+      title: "Total Complaints",
+      value: "142",
+      unit: "complaints",
+      change: "18 currently open",
+    },
+    {
+      title: "Resolved Within SLA",
+      value: "94.2",
+      unit: "%",
+      change: "against department SLA targets",
+    },
+    {
+      title: "Onboarding Completion",
+      value: "27.6",
+      unit: "%",
+      change: "8 of 29 sessions completed",
+    },
+  ],
+
+  charts: [
+    {
+      title: "24-Hour Inquiry & Resolution Trend",
+      type: "line",
+      description:
+        "Incoming customer queries across the banking support service during a typical operating day.",
+      xAxis: "Time of Day",
+      yAxis: "Number of Queries",
+      data: [
+        { label: "08:00", value: 45 },
+        { label: "10:00", value: 120 },
+        { label: "12:00", value: 185 },
+        { label: "14:00", value: 210 },
+        { label: "16:00", value: 165 },
+        { label: "18:00", value: 130 },
+        { label: "20:00", value: 75 },
+      ],
+    },
+
+    {
+      title: "Query Volume by Domain Agent",
+      type: "bar",
+      description:
+        "Customer query volume routed to each specialist banking support agent.",
+      xAxis: "Domain Agent",
+      yAxis: "Queries Handled",
+      data: [
+        { label: "Fraud & Dispute", value: 412 },
+        { label: "Loans Specialist", value: 328 },
+        { label: "Cards & Billing", value: 245 },
+        { label: "KYC Compliance", value: 164 },
+        { label: "General Banking", value: 99 },
+      ],
+    },
+
+    {
+      title: "Conversation Status Breakdown",
+      type: "donut",
+      description:
+        "Distribution of customer conversations by their current or final status.",
+      data: [
+        { label: "Resolved (First Call)", value: 892 },
+        { label: "Open / In Progress", value: 200 },
+        { label: "Escalated", value: 156 },
+      ],
+    },
+
+    {
+      title: "Complaints by Category",
+      type: "bar",
+      description:
+        "Volume of recent customer complaints grouped by their AI-triaged banking category.",
+      xAxis: "Category",
+      yAxis: "Complaint Count",
+      data: [
+        { label: "Fraud & Dispute", value: 42 },
+        { label: "ATM / Cash", value: 38 },
+        { label: "Credit Card", value: 29 },
+        { label: "Loans", value: 20 },
+        { label: "General", value: 13 },
+      ],
+    },
+
+    {
+      title: "Complaints by Urgency",
+      type: "donut",
+      description:
+        "Distribution of customer complaints based on urgency assigned during AI triage.",
+      data: [
+        { label: "High", value: 8 },
+        { label: "Medium", value: 18 },
+        { label: "Low", value: 116 },
+      ],
+    },
+
+    {
+      title: "SLA Turnaround Target by Department",
+      type: "bar",
+      description:
+        "Configured complaint resolution turnaround targets across major banking departments.",
+      xAxis: "Department",
+      yAxis: "TAT Target (hours)",
+      data: [
+        { label: "Fraud & Unauthorized Txns", value: 24 },
+        { label: "ATM", value: 24 },
+        { label: "Digital Banking", value: 24 },
+        { label: "Cards", value: 48 },
+        { label: "KYC & Compliance", value: 72 },
+        { label: "Loans & Advances", value: 120 },
+      ],
+    },
+
+    {
+      title: "Sessions by Current Stage",
+      type: "bar",
+      description:
+        "Current distribution of account-opening and KYC sessions across the onboarding funnel.",
+      xAxis: "Stage",
+      yAxis: "Sessions",
+      data: [
+        { label: "Account Type", value: 3 },
+        { label: "Personal Details", value: 4 },
+        { label: "Document Upload", value: 5 },
+        { label: "OCR Verification", value: 3 },
+        { label: "Video KYC", value: 2 },
+        { label: "Terms & Consent", value: 2 },
+        { label: "Review & Submit", value: 2 },
+        { label: "Completed", value: 8 },
+      ],
+    },
+
+    {
+      title: "Session Status Breakdown",
+      type: "donut",
+      description:
+        "Current status distribution across all account-opening and KYC onboarding sessions.",
+      data: [
+        { label: "Completed", value: 8 },
+        { label: "Abandoned", value: 11 },
+        { label: "In Progress", value: 10 },
+      ],
+    },
+
+    {
+      title: "In-Progress Sessions by Risk Tier",
+      type: "bar",
+      description:
+        "Drop-off risk distribution across currently active onboarding sessions.",
+      xAxis: "Risk Tier",
+      yAxis: "Sessions",
+      data: [
+        { label: "High", value: 3 },
+        { label: "Medium", value: 2 },
+        { label: "Low", value: 5 },
+      ],
+    },
+  ],
+
+  tables: [
+    {
+      title: "Domain Agent Performance",
+      description:
+        "Query volume, first-contact-resolution rate, latency, and SLA compliance for each specialist banking agent.",
+      columns: [
+        "Agent",
+        "Queries Handled",
+        "FCR Rate",
+        "Avg. Latency",
+        "SLA Compliance",
+        "Status",
+      ],
+      rows: [
+        {
+          Agent: "Fraud & Dispute Agent",
+          "Queries Handled": "412",
+          "FCR Rate": "91.2%",
+          "Avg. Latency": "1.84s",
+          "SLA Compliance": "99.1%",
+          Status: "Optimal",
+        },
+        {
+          Agent: "Loans Specialist Agent",
+          "Queries Handled": "328",
+          "FCR Rate": "88.4%",
+          "Avg. Latency": "2.10s",
+          "SLA Compliance": "98.5%",
+          Status: "Optimal",
+        },
+        {
+          Agent: "Cards & Billing Agent",
+          "Queries Handled": "245",
+          "FCR Rate": "96.1%",
+          "Avg. Latency": "1.42s",
+          "SLA Compliance": "99.8%",
+          Status: "High Perf",
+        },
+        {
+          Agent: "KYC Compliance Agent",
+          "Queries Handled": "164",
+          "FCR Rate": "89.5%",
+          "Avg. Latency": "2.89s",
+          "SLA Compliance": "97.2%",
+          Status: "Optimal",
+        },
+        {
+          Agent: "General Banking Agent",
+          "Queries Handled": "99",
+          "FCR Rate": "84.2%",
+          "Avg. Latency": "1.21s",
+          "SLA Compliance": "99.4%",
+          Status: "High Speed",
+        },
+      ],
+    },
+
+    {
+      title: "Recent Supervisor Escalations",
+      description:
+        "Customer conversations escalated from AI support to human branch staff for manual intervention.",
+      columns: [
+        "Customer",
+        "Topic",
+        "Escalation Reason",
+        "Session ID",
+        "Escalated At",
+      ],
+      rows: [
+        {
+          Customer: "Rahul Sharma",
+          Topic: "Fraud & Dispute",
+          "Escalation Reason":
+            "Unauthorized transaction dispute requires manual review",
+          "Session ID": "SESS-20493",
+          "Escalated At": "2026-08-11 10:31 AM",
+        },
+        {
+          Customer: "Priya Patel",
+          Topic: "Loans",
+          "Escalation Reason":
+            "Pre-approved limit exceeded, needs credit officer sign-off",
+          "Session ID": "SESS-20487",
+          "Escalated At": "2026-08-11 10:12 AM",
+        },
+        {
+          Customer: "Sneha Nair",
+          Topic: "KYC",
+          "Escalation Reason":
+            "Document mismatch on re-KYC submission",
+          "Session ID": "SESS-20475",
+          "Escalated At": "2026-08-11 09:54 AM",
+        },
+        {
+          Customer: "Amit Kumar",
+          Topic: "Cards",
+          "Escalation Reason":
+            "Customer explicitly requested a human agent",
+          "Session ID": "SESS-20461",
+          "Escalated At": "2026-08-11 09:30 AM",
+        },
+      ],
+    },
+
+    {
+      title: "Sample Complaint Queue",
+      description:
+        "Representative customer complaints covering different urgency levels, categories, and workflow statuses.",
+      columns: [
+        "Complaint ID",
+        "Customer",
+        "Subject",
+        "Category",
+        "Urgency",
+        "Status",
+        "Assigned Agent",
+      ],
+      rows: [
+        {
+          "Complaint ID": "CMP-2025-8841",
+          Customer: "Vikramaditya Sharma",
+          Subject:
+            "Unauthorized ₹18,500 EMI debit from Salary Account",
+          Category: "Fraud & Dispute",
+          Urgency: "High",
+          Status: "In Progress",
+          "Assigned Agent": "Fraud & Dispute Agent",
+        },
+        {
+          "Complaint ID": "CMP-2025-7712",
+          Customer: "Sunita Reddy",
+          Subject:
+            "ATM cash dispense failure — ₹5,000 debited but cash not dispensed",
+          Category: "ATM / Cash",
+          Urgency: "High",
+          Status: "New",
+          "Assigned Agent": "Branch Contact Center Agent",
+        },
+        {
+          "Complaint ID": "CMP-2025-6109",
+          Customer: "Anand Kulkarni",
+          Subject:
+            "Credit card annual fee charged despite lifetime-free offer",
+          Category: "Credit Card",
+          Urgency: "Medium",
+          Status: "Resolved",
+          "Assigned Agent": "Cards & Billing Agent",
+        },
+      ],
+    },
+
+    {
+      title: "Department SLA Policy",
+      description:
+        "Resolution and escalation thresholds used to route and monitor banking complaints.",
+      columns: [
+        "Department",
+        "Typical Complaint Types",
+        "TAT (Hours)",
+        "Escalation Threshold (Hours)",
+        "Regulatory Reportable",
+      ],
+      rows: [
+        {
+          Department: "Fraud & Unauthorized Transactions",
+          "Typical Complaint Types":
+            "Account takeover, fraudulent transactions, phishing",
+          "TAT (Hours)": "24",
+          "Escalation Threshold (Hours)": "12",
+          "Regulatory Reportable": "Yes",
+        },
+        {
+          Department: "ATM",
+          "Typical Complaint Types":
+            "Cash not dispensed, partial cash, card retained",
+          "TAT (Hours)": "24",
+          "Escalation Threshold (Hours)": "12",
+          "Regulatory Reportable": "Yes",
+        },
+        {
+          Department: "Cards",
+          "Typical Complaint Types":
+            "Card blocked, not received, unauthorized card transaction",
+          "TAT (Hours)": "48",
+          "Escalation Threshold (Hours)": "24",
+          "Regulatory Reportable": "Yes",
+        },
+        {
+          Department: "KYC & Compliance",
+          "Typical Complaint Types":
+            "KYC update, document verification, PAN issues",
+          "TAT (Hours)": "72",
+          "Escalation Threshold (Hours)": "48",
+          "Regulatory Reportable": "Yes",
+        },
+        {
+          Department: "Loans & Advances",
+          "Typical Complaint Types":
+            "Loan application, approval, rejection, EMI, repayment",
+          "TAT (Hours)": "120",
+          "Escalation Threshold (Hours)": "96",
+          "Regulatory Reportable": "No",
+        },
+        {
+          Department: "Customer Service / Grievance Redressal",
+          "Typical Complaint Types":
+            "General complaints, unresolved service requests",
+          "TAT (Hours)": "96",
+          "Escalation Threshold (Hours)": "48",
+          "Regulatory Reportable": "No",
+        },
+      ],
+    },
+
+    {
+      title: "At-Risk Onboarding Sessions",
+      description:
+        "Account-opening and KYC sessions flagged by the drop-off risk scorer for proactive customer follow-up.",
+      columns: [
+        "Customer",
+        "Current Stage",
+        "Risk Tier",
+        "Signal",
+      ],
+      rows: [
+        {
+          Customer: "Aarav Sharma",
+          "Current Stage": "Document Upload",
+          "Risk Tier": "High",
+          Signal: "Idle 14.0 min on document_upload",
+        },
+        {
+          Customer: "Priya Patel",
+          "Current Stage": "Personal Details",
+          "Risk Tier": "High",
+          Signal:
+            "Repeated back-navigation (3x on personal_details)",
+        },
+        {
+          Customer: "Liam Nguyen",
+          "Current Stage": "OCR Verification",
+          "Risk Tier": "High",
+          Signal:
+            "≥2 failed OCR attempts; idle 7.0 min on ocr_verification",
+        },
+        {
+          Customer: "Emma Garcia",
+          "Current Stage": "Document Upload",
+          "Risk Tier": "Medium",
+          Signal:
+            "Prior abandonment at same stage (document_upload)",
+        },
+        {
+          Customer: "Noah Smith",
+          "Current Stage": "Video KYC",
+          "Risk Tier": "Medium",
+          Signal:
+            "Long dwell on video_kyc_liveness (~25 min)",
+        },
+      ],
+    },
+
+    {
+      title: "Staff Access Snapshot",
+      description:
+        "Current support staff roles and access levels for the customer service operation.",
+      columns: [
+        "Role",
+        "Total Count",
+        "Example Login",
+      ],
+      rows: [
+        {
+          Role: "Support Agent",
+          "Total Count": "250",
+          "Example Login": "priya.desai@bank.example",
+        },
+        {
+          Role: "Supervisor",
+          "Total Count": "90",
+          "Example Login": "arjun.kapoor@bank.example",
+        },
+      ],
+    },
+  ],
+},
 ];
 
 export const getTeamDashboard = (key: string): TeamDashboardData | undefined =>
