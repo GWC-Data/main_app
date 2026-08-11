@@ -2,30 +2,33 @@
 /*  Shared design tokens for the Atlas hub UI (HexagonHub, TeamDashboard). */
 /*  Kept in their own module so the two components can both import them */
 /*  without creating a circular import between them.                    */
+/*                                                                      */
+/*  Palette: indigo/blue, matching RYTAIL's own --primary (#6366f1) and */
+/*  dark background family, instead of the original warm brown/olive.  */
 /* ------------------------------------------------------------------ */
 
 export const COLOR = {
-  bg: "#201e1d",
-  panelBg: "rgba(249,244,237,.045)",
-  panelBorder: "rgba(249,244,237,.09)",
-  hairline: "rgba(249,244,237,.08)",
+  bg: "#0f1117",
+  panelBg: "rgba(99,102,241,.05)",
+  panelBorder: "rgba(99,102,241,.18)",
+  hairline: "rgba(230,232,239,.08)",
 
-  neutral100: "#F3ECE0",
-  neutral200: "#E4DACB",
-  neutral300: "#C9BCA8",
-  neutral400: "#A79A85",
-  neutral500: "#8C8070",
-  neutral600: "#6B6156",
+  neutral100: "#E6E8EF",
+  neutral200: "#C7CBDA",
+  neutral300: "#A9AEC2",
+  neutral400: "#8B90A1",
+  neutral500: "#6B7086",
+  neutral600: "#4D5266",
 
-  accent300: "#E3A67D",
-  accent400: "#DB8F5C",
-  accent500: "#D67F48",
-  accent600: "#B8663A",
+  accent300: "#A5A8F5",
+  accent400: "#8184EF",
+  accent500: "#6366F1",
+  accent600: "#4F52D9",
 
-  accent2_300: "#A8B98A",
-  accent2_400: "#93A874",
-  accent2_500: "#7A8A5E",
-  accent2_600: "#626F4A",
+  accent2_300: "#93C5FD",
+  accent2_400: "#60A5FA",
+  accent2_500: "#3B82F6",
+  accent2_600: "#2563EB",
 } as const;
 
 export const FONT_HEADING = "'Alfa Slab One', cursive";

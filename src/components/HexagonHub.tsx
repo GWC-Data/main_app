@@ -110,8 +110,8 @@ const HL_H = 34;
 const hlFan = (n: number) => (n === 3 ? [-16, 0, 16] : n === 2 ? [-11, 11] : [0]);
 
 const TONE = {
-  a: { ring: COLOR.accent400, bg: "#2c2621", ink: COLOR.accent300, trace: COLOR.accent500 },
-  b: { ring: COLOR.accent2_400, bg: "#262a20", ink: COLOR.accent2_300, trace: COLOR.accent2_500 },
+  a: { ring: COLOR.accent400, bg: "#242645", ink: COLOR.accent300, trace: COLOR.accent500 },
+  b: { ring: COLOR.accent2_400, bg: "#1c2b3d", ink: COLOR.accent2_300, trace: COLOR.accent2_500 },
 } as const;
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -459,8 +459,8 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
       className="h-screen w-full flex flex-col overflow-hidden"
       style={{
         background:
-          "radial-gradient(1000px 800px at 40% 52%, #3b332b 0%, rgba(59,51,43,0) 62%)," +
-          "radial-gradient(700px 600px at 92% 8%, #2f3428 0%, rgba(47,52,40,0) 60%)," +
+          "radial-gradient(1000px 800px at 40% 52%, #33366b 0%, rgba(51,54,107,0) 62%)," +
+          "radial-gradient(700px 600px at 92% 8%, #1d3a5c 0%, rgba(29,58,92,0) 60%)," +
           COLOR.bg,
         color: COLOR.neutral200,
         fontFamily: FONT_BODY,
@@ -489,7 +489,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
             style={{
               opacity: 0.45,
               backgroundImage:
-                "linear-gradient(rgba(249,244,237,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,244,237,.05) 1px, transparent 1px)",
+                "linear-gradient(rgba(230,232,239,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230,232,239,.05) 1px, transparent 1px)",
               backgroundSize: "60px 60px",
             }}
           />
@@ -553,7 +553,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
           >
             <div
               className="absolute rounded-full"
-              style={{ left: -270, top: -270, width: 540, height: 540, border: "1px dashed rgba(122,138,94,.42)", animation: "atlas-spin 70s linear infinite" }}
+              style={{ left: -270, top: -270, width: 540, height: 540, border: "1px dashed rgba(99,102,241,.42)", animation: "atlas-spin 70s linear infinite" }}
             />
             <div
               className="absolute rounded-full"
@@ -571,7 +571,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
             />
             <div
               className="absolute rounded-full"
-              style={{ left: -196, top: -196, width: 392, height: 392, border: "2px solid rgba(214,127,72,.32)", boxShadow: "0 0 92px rgba(214,127,72,.2) inset" }}
+              style={{ left: -196, top: -196, width: 392, height: 392, border: "2px solid rgba(99,102,241,.32)", boxShadow: "0 0 92px rgba(99,102,241,.2) inset" }}
             />
             <div
               className="absolute rounded-full flex flex-col items-center justify-center gap-2"
@@ -580,9 +580,9 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                 top: -148,
                 width: 296,
                 height: 296,
-                background: "radial-gradient(circle at 50% 34%, #453b31 0%, #262320 72%)",
+                background: "radial-gradient(circle at 50% 34%, #33375a 0%, #1c1e30 72%)",
                 border: `3px dashed ${COLOR.accent400}`,
-                boxShadow: `0 0 58px rgba(214,127,72,.28), 0 0 0 16px rgba(32,30,29,.65)`,
+                boxShadow: `0 0 58px rgba(99,102,241,.28), 0 0 0 16px rgba(20,22,32,.65)`,
               }}
             >
               <Cpu size={34} color={COLOR.accent400} />
@@ -639,7 +639,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                 width: HL_W,
                 height: HL_H,
                 opacity: h.op,
-                background: "rgba(249,244,237,.035)",
+                background: "rgba(230,232,239,.035)",
                 border: h.border,
                 transform: `scale(${h.scale})`,
                 transition: h.transition,
@@ -658,7 +658,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
               <button
                 onClick={returnToOverview}
                 className="absolute z-10 flex items-center gap-2 px-4 py-[9px] rounded-full text-[12px] uppercase transition-colors"
-                style={{ left: 24, top: 48, letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
+                style={{ left: 24, top: 48, letterSpacing: ".06em", background: "rgba(20,22,32,.8)", border: "1px solid rgba(230,232,239,.16)", color: COLOR.neutral300 }}
               >
                 <ArrowLeft size={14} />
                 All
@@ -671,7 +671,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                 <div className="flex items-center gap-4" style={{ paddingLeft: 42 }}>
                   <div
                     className="flex-none rounded-full flex items-center justify-center"
-                    style={{ width: 56, height: 56, background: "#2a2620", border: `2px solid ${COLOR.accent2_400}` }}
+                    style={{ width: 56, height: 56, background: "#1e2233", border: `2px solid ${COLOR.accent2_400}` }}
                   >
                     <focusSec.icon size={24} color={COLOR.accent2_300} />
                   </div>
