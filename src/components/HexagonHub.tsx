@@ -6,8 +6,10 @@ import {
   Users,
   KeyRound,
   ShieldCheck,
-  Boxes,
-  ScrollText,
+  Route,
+  Landmark,
+  Headset,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { COLOR, FONT_HEADING, FONT_BODY } from "./atlasTheme";
@@ -167,7 +169,7 @@ export interface AtlasHubProps {
 // How long the hub's left/top "return to center" transition takes.
 const HUB_RETURN_MS = 1200;
 
-export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: AtlasHubProps) {
+export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }: AtlasHubProps) {
   const fitRef = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -186,6 +188,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
   const [sel, setSel] = useState(0);
   const [focus, setFocus] = useState<number | null>(null);
   const [closing, setClosing] = useState(false);
+  const [embedUrl, setEmbedUrl] = useState<string | null>(null);
   const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const playSFX = (type: 'category' | 'app' | 'back') => {
@@ -293,6 +296,7 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setClosing(true);
     setFocus(null);
+    setEmbedUrl(null);
     closeTimerRef.current = setTimeout(() => setClosing(false), HUB_RETURN_MS);
   };
 
@@ -682,11 +686,32 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
                   {panelBody}
                 </div>
 
-                <div
-                  className="rounded-2xl"
-                  style={{ marginLeft: 26, marginRight: 4, background: COLOR.panelBg, border: `1px solid ${COLOR.panelBorder}` }}
-                >
-                  <focusSec.Component />
+                <div className="flex items-center gap-3" style={{ paddingLeft: 42 }}>
+                  {panelUrl ? (
+                    <button
+                      onClick={() => {
+                        playSFX('app');
+                        setEmbedUrl(panelUrl);
+                      }}
+                      className="flex items-center gap-2 px-5 py-3 rounded-full text-[12px] uppercase transition-colors hover:brightness-125"
+                      style={{
+                        letterSpacing: ".08em",
+                        background: "rgba(214,127,72,.18)",
+                        border: `1px solid ${COLOR.accent400}`,
+                        color: COLOR.accent300,
+                      }}
+                    >
+                      Open workspace
+                      <ExternalLink size={15} />
+                    </button>
+                  ) : (
+                    <span
+                      className="inline-block text-[11px] uppercase px-4 py-[9px] rounded-full"
+                      style={{ letterSpacing: ".1em", color: COLOR.neutral500, border: `1px solid ${COLOR.hairline}` }}
+                    >
+                      Coming soon
+                    </span>
+                  )}
                 </div>
               </div>
             </>
@@ -700,6 +725,40 @@ export default function AtlasHub({ hubLabel = "RYTAIL", animateTraces = true }: 
             </div>
           </div>
         </div>
+
+        {embedUrl && (
+          <div
+            className="fixed inset-0 flex flex-col"
+            style={{ zIndex: 100, background: COLOR.bg }}
+          >
+            <div
+              className="flex items-center justify-between px-5 py-3 flex-none"
+              style={{ background: "#2a2620", borderBottom: `1px solid ${COLOR.hairline}` }}
+            >
+              <div className="flex items-center gap-3">
+                <div style={{ fontFamily: FONT_HEADING, fontSize: 18, color: COLOR.neutral100 }}>{panelTitle}</div>
+                <a
+                  href={embedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] uppercase"
+                  style={{ letterSpacing: ".08em", color: COLOR.neutral500 }}
+                >
+                  Open in new tab instead ↗
+                </a>
+              </div>
+              <button
+                onClick={() => setEmbedUrl(null)}
+                className="flex items-center gap-2 px-4 py-[9px] rounded-full text-[12px] uppercase transition-colors hover:brightness-125"
+                style={{ letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
+              >
+                <X size={14} />
+                Close
+              </button>
+            </div>
+            <iframe src={embedUrl} title={`${panelTitle} workspace`} className="flex-1 w-full" style={{ border: "none", background: "#100f0e" }} />
+          </div>
+        )}
       </div>
     </div>
   );
