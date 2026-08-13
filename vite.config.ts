@@ -60,9 +60,15 @@ export default defineConfig({
     },
 
     proxy: {
+      // Shared /api proxy — currently points at AI-Access-Hub's backend
+      // container (ai-access-hub-backend-1, published on 4041). That backend
+      // mounts its own routes under /api (e.g. /api/audit-log), so the path
+      // is forwarded as-is — no prefix stripped. Note: RYTAIL's own backend
+      // calls (auth/login, dashboards, admin/users, …) also go through this
+      // same path, so they'll only work once this backend exposes RYTAIL's
+      // routes too — see BACKEND_URL below.
       '/api': {
-        // In Docker the backend is reachable as http://backend:4000
-        target: process.env.BACKEND_URL || 'http://localhost:4000',
+        target: process.env.BACKEND_URL || 'http://localhost:4041',
         changeOrigin: true,
       },
     },

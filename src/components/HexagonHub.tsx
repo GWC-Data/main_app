@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import {
   Cpu,
   ArrowLeft,
-  ExternalLink,
-  CreditCard,
-  Undo2,
+  LayoutDashboard,
+  Users,
+  KeyRound,
   ShieldCheck,
   Route,
   Landmark,
@@ -12,16 +12,19 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import TeamDashboard from "./TeamDashboard";
-import { getTeamDashboard } from "../data/teamDashboards";
 import { COLOR, FONT_HEADING, FONT_BODY } from "./atlasTheme";
+import AihDashboard from "../ai-access-hub/pages/Dashboard";
+import AihUsersRoles from "../ai-access-hub/pages/UsersRoles";
+import AihApiKeys from "../ai-access-hub/pages/ApiKeys";
+import AihModelRegistry from "../ai-access-hub/pages/ModelRegistry";
+import AihPermissions from "../ai-access-hub/pages/Permissions";
+import AihAuditLog from "../ai-access-hub/pages/AuditLog";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /*                                                                      */
-/*  Each sector hex IS a team now — one workspace, reached by opening   */
-/*  the panel and pressing "Open workspace". Edit name/body/url here    */
-/*  to relabel a team or wire up its link; nothing else needs to change.*/
+/*  Each sector hex is one AI-Access-Hub admin section — opening the    */
+/*  panel renders that section's real page (Component) in place.       */
 /* ------------------------------------------------------------------ */
 
 interface Sector {
@@ -30,64 +33,65 @@ interface Sector {
   icon: LucideIcon;
   tone: "a" | "b";
   body: string;
-  url?: string;
-  /** Short phrases pulled from `body`, shown as satellite chips around the hex. */
+  Component: React.ComponentType;
+  /** Short phrases shown as satellite chips around the hex. */
   highlights: string[];
 }
 
 const SECTORS: Sector[] = [
   {
-    key: "finance",
-    name: "Credit & Underwriting",
-    icon: CreditCard,
+    key: "dashboard",
+    name: "Dashboard",
+    icon: LayoutDashboard,
     tone: "a",
-    body: "Agent Suite — credit decisioning and underwriting workspace. Automates document intake, risk scoring and approval routing so underwriters spend their time on the exceptions, not the paperwork. Pulls credit bureau data, income verification and prior repayment history into one decisioning view, with a full audit trail on every approval or decline.",
-    url: "https://finance-doc-innovation-462434048008.asia-south1.run.app/",
-    highlights: ["Agent Suite", "Decisioning", "Underwriting"],
+    body: "Platform overview — live status across the gateway, routing, and inference layers, plus the most recent audit events.",
+    Component: AihDashboard,
+    highlights: ["Overview", "Audit feed"],
   },
   {
-    key: "sales",
-    name: "Collections & Recovery",
-    icon: Undo2,
+    key: "users",
+    name: "Users & Roles",
+    icon: Users,
     tone: "b",
-    body: "Collections workflows and recovery tracking for overdue accounts. Prioritizes at-risk balances, logs every promise-to-pay, and hands escalations to the right recovery agent automatically. Segments delinquent accounts by risk band, schedules follow-up outreach, and reports recovery rate trends back to finance leadership weekly.",
-    url: " https://finance-collective-innovation-frontend-462434048008.asia-south1.run.app/",
-    highlights: ["Collections", "Recovery", "Overdue accounts"],
+    body: "Directory of everyone with portal access, and the roles that determine what they can do. Roles are enforced server-side.",
+    Component: AihUsersRoles,
+    highlights: ["Directory", "Roles", "Status"],
   },
   {
-    key: "mfg",
-    name: "Risk & Compliance",
+    key: "apikeys",
+    name: "API Keys",
+    icon: KeyRound,
+    tone: "a",
+    body: "Per-user LLM provider keys, encrypted server-side — the raw value is never shown again after saving.",
+    Component: AihApiKeys,
+    highlights: ["Active", "Expiring", "Revoked"],
+  },
+  {
+    key: "models",
+    name: "Model Registry",
+    icon: Boxes,
+    tone: "b",
+    body: "Models available for routing. Provider API keys are encrypted at rest and never returned by the API.",
+    Component: AihModelRegistry,
+    highlights: ["Cloud", "On-Prem", "Staging"],
+  },
+  {
+    key: "permissions",
+    name: "Permissions",
     icon: ShieldCheck,
     tone: "a",
-    body: "Risk and Compliance — Atlas Hub for regulatory and compliance monitoring. Tracks policy exceptions, audit findings and regulatory filings in one place, with alerts before anything breaches threshold. Maintains a live register of open findings and their owners, and keeps a defensible history of every remediation for the next regulatory review.",
-    url: "https://risk-compliance-innovation-frontend-462434048008.asia-south1.run.app",
-    highlights: ["Risk monitoring", "Compliance", "Atlas Hub"],
+    body: "Roles are managed here — toggle a cell to change access, enforced server-side on every protected route.",
+    Component: AihPermissions,
+    highlights: ["Roles", "Actions"],
   },
   {
-    key: "supply",
-    name: "Sales & Branch Distribution",
-    icon: Route,
+    key: "audit",
+    name: "Audit Log",
+    icon: ScrollText,
     tone: "b",
-    body: "Branch-level sales performance and distribution tracking. Rolls up daily branch numbers against target, flags underperforming territories, and keeps the distribution network visible end to end. Compares branch-by-branch conversion, footfall and basket size, and surfaces which locations need support before quarter close.",
-    url: "https://finance-teame-innovation-frontend-462434048008.asia-south1.run.app/",
-    highlights: ["Branch sales", "Distribution", "Performance"],
-  },
-  {
-    key: "people",
-    name: "Finance & Treasury",
-    icon: Landmark,
-    tone: "a",
-    body: "Treasury operations, cash position and finance oversight. Watches liquidity across accounts, reconciles cash movement daily, and gives finance leadership a single view before it's time to close the books. Forecasts short-term cash needs, flags accounts approaching covenant limits, and keeps the treasury calendar synced with upcoming settlements.",
-    highlights: ["Treasury ops", "Cash position", "Oversight"],
-  },
-  {
-    key: "service",
-    name: "Customer service and operation",
-    icon: Headset,
-    tone: "b",
-    body: "Customer service and operations workspace. Handles inbound service requests, routes escalations to the right desk, and keeps operational SLAs visible so nothing slips through unnoticed. Tracks first-response and resolution time by channel, and rolls up recurring complaint themes for the operations team to act on.",
-    url: "https://finance-customer-services-innovation-frontend-462434048008.asia-south1.run.app",
-    highlights: ["Customer service", "Operations", "Support"],
+    body: "Every login, admin action, and policy decision — queryable by user and event.",
+    Component: AihAuditLog,
+    highlights: ["Passed", "Denied", "Errors"],
   },
 ];
 
@@ -108,8 +112,8 @@ const HL_H = 34;
 const hlFan = (n: number) => (n === 3 ? [-16, 0, 16] : n === 2 ? [-11, 11] : [0]);
 
 const TONE = {
-  a: { ring: COLOR.accent400, bg: "#2c2621", ink: COLOR.accent300, trace: COLOR.accent500 },
-  b: { ring: COLOR.accent2_400, bg: "#262a20", ink: COLOR.accent2_300, trace: COLOR.accent2_500 },
+  a: { ring: COLOR.accent400, bg: "#242645", ink: COLOR.accent300, trace: COLOR.accent500 },
+  b: { ring: COLOR.accent2_400, bg: "#1c2b3d", ink: COLOR.accent2_300, trace: COLOR.accent2_500 },
 } as const;
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -450,8 +454,6 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
   const focusSec = SECTORS[focusSecIdx];
   const panelTitle = isFocus ? focusSec.name : sec.name;
   const panelBody = isFocus ? focusSec.body : sec.body;
-  const panelUrl = isFocus ? focusSec.url : sec.url;
-  const teamDashboard = getTeamDashboard(focusSec.key);
 
   const hubLeft = isFocus ? 0 : CX;
   const hubTop = isFocus ? 530 : CY;
@@ -461,8 +463,8 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
       className="h-screen w-full flex flex-col overflow-hidden"
       style={{
         background:
-          "radial-gradient(1000px 800px at 40% 52%, #3b332b 0%, rgba(59,51,43,0) 62%)," +
-          "radial-gradient(700px 600px at 92% 8%, #2f3428 0%, rgba(47,52,40,0) 60%)," +
+          "radial-gradient(1000px 800px at 40% 52%, #33366b 0%, rgba(51,54,107,0) 62%)," +
+          "radial-gradient(700px 600px at 92% 8%, #1d3a5c 0%, rgba(29,58,92,0) 60%)," +
           COLOR.bg,
         color: COLOR.neutral200,
         fontFamily: FONT_BODY,
@@ -491,7 +493,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
             style={{
               opacity: 0.45,
               backgroundImage:
-                "linear-gradient(rgba(249,244,237,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,244,237,.05) 1px, transparent 1px)",
+                "linear-gradient(rgba(230,232,239,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230,232,239,.05) 1px, transparent 1px)",
               backgroundSize: "60px 60px",
             }}
           />
@@ -555,7 +557,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
           >
             <div
               className="absolute rounded-full"
-              style={{ left: -270, top: -270, width: 540, height: 540, border: "1px dashed rgba(122,138,94,.42)", animation: "atlas-spin 70s linear infinite" }}
+              style={{ left: -270, top: -270, width: 540, height: 540, border: "1px dashed rgba(99,102,241,.42)", animation: "atlas-spin 70s linear infinite" }}
             />
             <div
               className="absolute rounded-full"
@@ -573,7 +575,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
             />
             <div
               className="absolute rounded-full"
-              style={{ left: -196, top: -196, width: 392, height: 392, border: "2px solid rgba(214,127,72,.32)", boxShadow: "0 0 92px rgba(214,127,72,.2) inset" }}
+              style={{ left: -196, top: -196, width: 392, height: 392, border: "2px solid rgba(99,102,241,.32)", boxShadow: "0 0 92px rgba(99,102,241,.2) inset" }}
             />
             <div
               className="absolute rounded-full flex flex-col items-center justify-center gap-2"
@@ -582,9 +584,9 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
                 top: -148,
                 width: 296,
                 height: 296,
-                background: "radial-gradient(circle at 50% 34%, #453b31 0%, #262320 72%)",
+                background: "radial-gradient(circle at 50% 34%, #33375a 0%, #1c1e30 72%)",
                 border: `3px dashed ${COLOR.accent400}`,
-                boxShadow: `0 0 58px rgba(214,127,72,.28), 0 0 0 16px rgba(32,30,29,.65)`,
+                boxShadow: `0 0 58px rgba(99,102,241,.28), 0 0 0 16px rgba(20,22,32,.65)`,
               }}
             >
               <Cpu size={34} color={COLOR.accent400} />
@@ -641,7 +643,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
                 width: HL_W,
                 height: HL_H,
                 opacity: h.op,
-                background: "rgba(249,244,237,.035)",
+                background: "rgba(230,232,239,.035)",
                 border: h.border,
                 transform: `scale(${h.scale})`,
                 transition: h.transition,
@@ -660,7 +662,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
               <button
                 onClick={returnToOverview}
                 className="absolute z-10 flex items-center gap-2 px-4 py-[9px] rounded-full text-[12px] uppercase transition-colors"
-                style={{ left: 24, top: 48, letterSpacing: ".06em", background: "rgba(32,30,29,.8)", border: "1px solid rgba(249,244,237,.16)", color: COLOR.neutral300 }}
+                style={{ left: 24, top: 48, letterSpacing: ".06em", background: "rgba(20,22,32,.8)", border: "1px solid rgba(230,232,239,.16)", color: COLOR.neutral300 }}
               >
                 <ArrowLeft size={14} />
                 All
@@ -673,7 +675,7 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
                 <div className="flex items-center gap-4" style={{ paddingLeft: 42 }}>
                   <div
                     className="flex-none rounded-full flex items-center justify-center"
-                    style={{ width: 56, height: 56, background: "#2a2620", border: `2px solid ${COLOR.accent2_400}` }}
+                    style={{ width: 56, height: 56, background: "#1e2233", border: `2px solid ${COLOR.accent2_400}` }}
                   >
                     <focusSec.icon size={24} color={COLOR.accent2_300} />
                   </div>
@@ -711,12 +713,6 @@ export default function AtlasHub({ hubLabel = "FINANCE", animateTraces = true }:
                     </span>
                   )}
                 </div>
-
-                {teamDashboard && (
-                  <div style={{ paddingLeft: 42 }}>
-                    <TeamDashboard data={teamDashboard} />
-                  </div>
-                )}
               </div>
             </>
           )}
